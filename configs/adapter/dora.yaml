@@ -1,0 +1,9 @@
+# @package adapter
+# DoRA (Liu et al. 2024): decomposes weight into magnitude + direction, then
+# applies LoRA to the directional component only.
+name: dora
+freeze_backbone: true
+rank: 8
+alpha: 16
+target_modules: []   # empty → auto-detected from backbone param names
+dropout: 0.0

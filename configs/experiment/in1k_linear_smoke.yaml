@@ -1,0 +1,20 @@
+# @package _global_
+# Smoke-test experiment: IN-1k ViT + linear probe, 1 epoch.
+# Usage: python scripts/train.py +experiment=in1k_linear_smoke
+
+defaults:
+  - override backbone: in1k_vit
+  - override adapter: linear
+
+training:
+  epochs: 1
+  early_stop_patience: 999
+  use_amp: false   # CPU-safe
+
+data:
+  num_workers: 0   # avoid multiprocessing overhead in quick tests
+  batch_size: 16
+
+seed: 42
+wandb:
+  enabled: false

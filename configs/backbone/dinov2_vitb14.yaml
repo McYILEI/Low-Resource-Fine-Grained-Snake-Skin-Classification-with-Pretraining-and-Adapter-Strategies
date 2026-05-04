@@ -1,0 +1,10 @@
+# @package backbone
+# DINOv2 uses patch_size=14; we crop inputs to 224 (16×16 patches).
+# embed_dim=768 matches ViT-B; no projection head at inference.
+# Positional embeddings are bicubically interpolated from native 518×518.
+name: dinov2_vitb14
+pretrained: true
+img_size: 224
+patch_size: 14
+embed_dim: 768
+normalization: imagenet

@@ -1,0 +1,11 @@
+# @package backbone
+# BioCLIP = OpenCLIP ViT-B/16 trained on TreeOfLife-10M biological imagery.
+# We extract pre-projection features (768-D) for consistency with other backbones.
+# Requires open-clip-torch>=2.20.0.
+name: bioclip
+model_id: imageomics/bioclip
+pretrained: true
+img_size: 224
+patch_size: 16
+embed_dim: 768        # pre-projection hidden size
+normalization: clip   # OpenAI CLIP mean/std, NOT ImageNet

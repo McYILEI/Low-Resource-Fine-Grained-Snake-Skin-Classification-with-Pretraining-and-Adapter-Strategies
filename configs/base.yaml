@@ -1,0 +1,53 @@
+defaults:
+  - backbone: in1k_vit
+  - adapter: linear
+  - _self_
+
+data:
+  root: data/snakeskin
+  splits_dir: data/splits
+  num_classes: 12
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  image_size: 224
+  batch_size: 32
+  num_workers: 4
+  use_balanced_sampler: false
+
+training:
+  epochs: 30
+  optimizer:
+    name: adamw
+    lr: 1.0e-3
+    weight_decay: 0.05
+  scheduler:
+    name: cosine
+    warmup_epochs: 5
+  loss:
+    name: ce
+    label_smoothing: 0.1
+  use_amp: true
+  use_mixup: false
+  mixup_alpha: 0.2
+  early_stop_patience: 10
+  early_stop_metric: val_macro_f1
+
+seed: 42
+
+wandb:
+  enabled: false
+  project: snakeskin_fgvc
+  offline: false
+
+output:
+  runs_dir: runs
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: outputs/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}

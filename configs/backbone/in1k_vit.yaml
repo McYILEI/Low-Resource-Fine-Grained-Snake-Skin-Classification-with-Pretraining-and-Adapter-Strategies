@@ -1,0 +1,8 @@
+# @package backbone
+name: in1k_vit
+model_name: vit_base_patch16_224
+pretrained: true
+img_size: 224
+patch_size: 16
+embed_dim: 768
+normalization: imagenet

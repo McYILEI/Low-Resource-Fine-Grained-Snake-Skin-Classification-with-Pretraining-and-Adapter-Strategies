@@ -1,0 +1,5 @@
+# @package adapter
+name: full
+freeze_backbone: false
+# Optionally set a lower LR for backbone via the optimizer in train.py
+lr_backbone_scale: 0.1   # backbone LR = optimizer.lr * this factor

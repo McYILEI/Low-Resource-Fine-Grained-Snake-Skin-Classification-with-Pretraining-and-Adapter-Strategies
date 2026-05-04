@@ -1,0 +1,3 @@
+# @package adapter
+name: linear
+freeze_backbone: true

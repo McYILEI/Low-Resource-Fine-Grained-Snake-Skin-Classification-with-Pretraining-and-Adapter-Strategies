@@ -1,0 +1,8 @@
+# @package adapter
+# VPT-Deep (Jia et al. 2022): learnable prompt tokens prepended to every
+# transformer layer's token sequence. Backbone weights frozen.
+name: vpt
+freeze_backbone: true
+prompt_length: 10    # number of prompt tokens per layer
+deep: true           # inject prompts at all layers (VPT-Deep vs VPT-Shallow)
+num_layers: 12       # must match backbone depth

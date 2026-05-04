@@ -1,0 +1,9 @@
+# @package adapter
+# LoRA (Hu et al. 2022): low-rank update W' = W + BA, rank r, scaling alpha/r.
+# Applied to q and v projections in all attention layers.
+name: lora
+freeze_backbone: true
+rank: 8
+alpha: 16
+target_modules: []   # empty → auto-detected from backbone param names
+dropout: 0.0
